@@ -139,6 +139,7 @@ const SITE = {
   ],
 
   news: [   // newest first
+    { date: "Dec 2026", text: "Our [IEEE Access](https://ieeeaccess.ieee.org/) perspective paper was accepted." },
     { date: "June 2026", text: "Our [CODES (ESWEEK)](https://esweek.org/codes-isss/) paper was accepted." },
     { date: "May 2026", text: "I passed my [progress review](https://cloud.wikis.utexas.edu/wiki/spaces/ECEHandbook/pages/73368896/Progress+Review) as I enter the final year of my Ph.D." },
     { date: "Aug 2025", text: "Our [IEEE BSN 2025](https://bsn.embs.org/2025/) paper was accepted." },
