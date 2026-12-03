@@ -21,6 +21,15 @@ const SITE = {
     "I really enjoy building things that interact with the physical world, working across hardware and software and pushing beyond the boundaries of existing systems."
   ],
 
+  // Research overview video, shown below About (loads YouTube only when clicked).
+  // Set youtube to "" to hide it and the hero button.
+  researchVideo: {
+    youtube: "https://www.youtube.com/watch?v=oPG7wQVznhM",
+    label: "My research in 5 minutes",
+    note: "A high-level, animated overview",
+    button: "Watch overview"   // hero button text
+  },
+
   // The centerpiece. Replace the placeholder text with your real write-up.
   system: {
     title: "Batteryless Wearable Sensing System",

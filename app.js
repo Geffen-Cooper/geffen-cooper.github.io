@@ -28,6 +28,31 @@ $("nav").innerHTML = [["system","Projects"],["publications","Publications"],["ne
 $("cta").innerHTML = S.links.map((l, i) => btn(l, i ? "" : "primary")).join("");
 $("aboutText").innerHTML = S.about.map(p => `<p>${md(p)}</p>`).join("");
 
+// Research overview video: thumbnail first, YouTube iframe only after a click.
+const rv = S.researchVideo || {};
+const ytId = (String(rv.youtube || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+if (ytId) {
+  const playSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+  $("cta").insertAdjacentHTML("afterend",
+    `<a class="watch-link" href="#overview">${playSvg}<span>${esc(rv.button || "Watch overview")}</span></a>`);
+  $("overview").innerHTML = `
+    <p class="ov-label"><strong>${esc(rv.label || "Research overview")}</strong>${rv.note ? ` <span class="muted">· ${md(rv.note)}</span>` : ""}</p>
+    <button class="ov-player" type="button" aria-label="Play video: ${esc(rv.label || "Research overview")}">
+      <img src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ov-play">${playSvg.replace(/16/g, "28")}</span>
+    </button>`;
+  const player = $("overview").querySelector(".ov-player");
+  player.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+    f.title = rv.label || "Research overview";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.className = "ov-player";
+    player.replaceWith(f);
+  });
+}
+
 const sys = S.system;
 $("sysTitle").textContent = sys.title;
 $("sysText").innerHTML = sys.text.map(p => `<p>${md(p)}</p>`).join("");
